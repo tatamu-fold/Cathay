@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cathay Pacific Co-Branded Card Benefits</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --primary: #006564;
+      --primary-dark: #004c4b;
+      --accent: #8c6d46;
+      --text: #1c252c;
+      --muted: #5c6b73;
+      --border: #dfe5e8;
+      --shadow: 0 8px 24px rgba(0, 40, 40, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 2.5rem 1.5rem;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.88;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+    main {
+      padding: 2rem 1.5rem 3rem;
+    }
+    .summary {
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 40, 40, 0.12);
+    }
+    .card-media {
+      background: linear-gradient(180deg, #eef3f3 0%, #e4ecec 100%);
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-media img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border: 1px dashed #bcc7cc;
+      border-radius: 8px;
+    }
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .badge {
+      align-self: flex-start;
+      background: rgba(0, 101, 100, 0.1);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    .card-title {
+      margin: 0 0 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.82rem;
+    }
+    .meta-row {
+      display: flex;
+      flex-direction: column;
+    }
+    .label {
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+    .url {
+      color: var(--primary);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .url:hover {
+      text-decoration: underline;
+    }
+    .card-footer {
+      margin-top: auto;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 0.65rem 1rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+    .btn.disabled {
+      background: #cbd4d8;
+      color: #5c6b73;
+      pointer-events: none;
+    }
+    .empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Co-Branded Credit Card Benefits</h1>
+      <p>Source: https://www.cathaypacific.com/cx/zh_HK/membership/my-account/benefits-and-rewards/co-branded-card-benefits.model.json</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="summary">Total cards found: <strong>25</strong></div>
+    
+    <section class="grid">
+      
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20World%20MasterCard_2026.png" alt="台新國泰航空世界卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #1</span>
+            <h2 class="card-title">台新國泰航空世界卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20World%20MasterCard_2026.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20World%20MasterCard_2026.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Privilege%20Titanium%20MasterCard_2026.png" alt="台新國泰航空翱翔鈦金卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #2</span>
+            <h2 class="card-title">台新國泰航空翱翔鈦金卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Privilege%20Titanium%20MasterCard_2026.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Privilege%20Titanium%20MasterCard_2026.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Titanium%20MasterCard_2026.png" alt="台新國泰航空鈦金卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #3</span>
+            <h2 class="card-title">台新國泰航空鈦金卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Titanium%20MasterCard_2026.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Titanium%20MasterCard_2026.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-world-card.png" alt="國泰世華亞洲萬里通世界卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #4</span>
+            <h2 class="card-title">國泰世華亞洲萬里通世界卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-world-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-world-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-titanium-business-card.png" alt="國泰世華亞洲萬里通鈦商卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #5</span>
+            <h2 class="card-title">國泰世華亞洲萬里通鈦商卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-titanium-business-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-titanium-business-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-platinum-card.png" alt="國泰世華亞洲萬里通白金卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #6</span>
+            <h2 class="card-title">國泰世華亞洲萬里通白金卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-platinum-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-platinum-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-journey-card.png" alt="國泰世華亞洲萬里通里享卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #7</span>
+            <h2 class="card-title">國泰世華亞洲萬里通里享卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-journey-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-united-bank-asia-miles-journey-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW/offers/relaunch-cathay-united-bank-asia-miles-co-branded-card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard.png" alt="渣打國泰 Mastercard® " loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #8</span>
+            <h2 class="card-title">渣打國泰 Mastercard® </h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t0" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t0</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t0" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-platinum-card-citn.png" alt="中信銀行國泰航空銀聯白金卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #9</span>
+            <h2 class="card-title">中信銀行國泰航空銀聯白金卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-platinum-card-citn.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-platinum-card-citn.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-gold-card-citn.png" alt="中信銀行國泰航空銀聯金卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #10</span>
+            <h2 class="card-title">中信銀行國泰航空銀聯金卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-gold-card-citn.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-gold-card-citn.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-mastercard-platinum-card-citn.png" alt="中信銀行國泰航空萬事達白金卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #11</span>
+            <h2 class="card-title">中信銀行國泰航空萬事達白金卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-mastercard-platinum-card-citn.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-mastercard-platinum-card-citn.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-mastercard-gold-card-citn.png" alt="中信銀行國泰航空萬事達金卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #12</span>
+            <h2 class="card-title">中信銀行國泰航空萬事達金卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-mastercard-gold-card-citn.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-mastercard-gold-card-citn.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.applications.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cimb-cathay-world-mastercard.png" alt="CIMB Niaga World Cathay Card" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #13</span>
+            <h2 class="card-title">CIMB Niaga World Cathay Card</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cimb-cathay-world-mastercard.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cimb-cathay-world-mastercard.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/en_ID/offers/cimb-world-cathay-card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/en_ID/offers/cimb-world-cathay-card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/en_ID/offers/cimb-world-cathay-card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard-priority-banking.png" alt="渣打國泰 Mastercard®──優先理財" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #14</span>
+            <h2 class="card-title">渣打國泰 Mastercard®──優先理財</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard-priority-banking.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard-priority-banking.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t1" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t1</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t1" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard-priority-private.png" alt="渣打國泰 Mastercard®──優先私人理財" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #15</span>
+            <h2 class="card-title">渣打國泰 Mastercard®──優先私人理財</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard-priority-private.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/standard-chartered-cathay-mastercard-priority-private.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t2" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t2</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_HK/standard-chartered-cathay-mastercard.html#t2" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/CUB-TSB-card.png" alt="國泰世華亞洲萬里通聯名卡及台新國泰航空聯名卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #16</span>
+            <h2 class="card-title">國泰世華亞洲萬里通聯名卡及台新國泰航空聯名卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/CUB-TSB-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/CUB-TSB-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/zh_TW.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/zh_TW.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/zh_TW.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/bnu-cathay-world-mastercard.png" alt="大西洋銀行國泰萬事達世界卡" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #17</span>
+            <h2 class="card-title">大西洋銀行國泰萬事達世界卡</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/bnu-cathay-world-mastercard.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/bnu-cathay-world-mastercard.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://www.cathaypacific.com/content/cx/en_HK/our-partners/Banco-Nacional-Ultramarino-Macau.html" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/cx/en_HK/our-partners/Banco-Nacional-Ultramarino-Macau.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://www.cathaypacific.com/content/cx/en_HK/our-partners/Banco-Nacional-Ultramarino-Macau.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-unionpay-gold-card.png" alt="中信亞洲萬里通聯名卡（金卡）" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #18</span>
+            <h2 class="card-title">中信亞洲萬里通聯名卡（金卡）</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-unionpay-gold-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-unionpay-gold-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-unionpay-platinum-card.png" alt="中信亞洲萬里通聯名卡（白金卡）" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #19</span>
+            <h2 class="card-title">中信亞洲萬里通聯名卡（白金卡）</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-unionpay-platinum-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-unionpay-platinum-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-platinum-mastercard.png" alt="中信亞洲萬里通白金卡萬事達版" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #20</span>
+            <h2 class="card-title">中信亞洲萬里通白金卡萬事達版</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-platinum-mastercard.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-platinum-mastercard.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-gold-mastercard.png" alt="中信亞洲萬里通金卡萬事達版" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #21</span>
+            <h2 class="card-title">中信亞洲萬里通金卡萬事達版</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-gold-mastercard.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-asia-miles-gold-mastercard.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-gold-card.png" alt="中信國泰航空聯名卡（金卡）" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #22</span>
+            <h2 class="card-title">中信國泰航空聯名卡（金卡）</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-gold-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-gold-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-platinum-card.png" alt="中信國泰航空聯名卡（白金卡）" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #23</span>
+            <h2 class="card-title">中信國泰航空聯名卡（白金卡）</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-platinum-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/china-citic-cathay-pacific-unionpay-platinum-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://pay.cathaypacific.com/sc_CN/partners/Citic_Cathay_Pacific_Cobrand_Card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-pacific-MUFG-gold-card.png" alt="Cathay Pacific MUFG Card Gold MasterCard®" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #24</span>
+            <h2 class="card-title">Cathay Pacific MUFG Card Gold MasterCard®</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-pacific-MUFG-gold-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-pacific-MUFG-gold-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://www.cathaypacific.com/content/cx/en_JP/offers/cathay-pacific-co-brand-credit-card.html" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/cx/en_JP/offers/cathay-pacific-co-brand-credit-card.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://www.cathaypacific.com/content/cx/en_JP/offers/cathay-pacific-co-brand-credit-card.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-pacific-MUFG-platinum-american-express-card.png" alt="Cathay Pacific MUFG Card Platinum American Express® Card" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="img-fallback" style="display:none;">Image unavailable</div>
+          </div>
+          <div class="card-body">
+            <span class="badge">Card #25</span>
+            <h2 class="card-title">Cathay Pacific MUFG Card Platinum American Express® Card</h2>
+            <div class="meta">
+              <div class="meta-row">
+                <span class="label">Image URL</span>
+                <a class="url" href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-pacific-MUFG-platinum-american-express-card.png" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/cathay-pacific-MUFG-platinum-american-express-card.png</a>
+              </div>
+              <div class="meta-row">
+                <span class="label">Card Link</span>
+                <a class="url" href="https://www.cathaypacific.com/content/cx/en_JP/offers/cathay-pacific-co-brand-credit-card-platinum.html" target="_blank" rel="noopener noreferrer">https://www.cathaypacific.com/content/cx/en_JP/offers/cathay-pacific-co-brand-credit-card-platinum.html</a>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="https://www.cathaypacific.com/content/cx/en_JP/offers/cathay-pacific-co-brand-credit-card-platinum.html" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>
+            </div>
+          </div>
+        </article>
+        
+    </section>
+  </main>
+</body>
+</html>
