@@ -1,12 +1,12 @@
-cardImage:    https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin Cathay Pacific World MasterCard_2026.png
+cardImage:    https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20World%20MasterCard_2026.png
 cardImageAlt: 台新國泰航空世界卡
 cardLink:     https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html
 ----------------------------------------
-cardImage:    https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin Cathay Pacific Privilege Titanium MasterCard_2026.png
+cardImage:    https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Privilege%20Titanium%20MasterCard_2026.png
 cardImageAlt: 台新國泰航空翱翔鈦金卡
 cardLink:     https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html
 ----------------------------------------
-cardImage:    https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin Cathay Pacific Titanium MasterCard_2026.png
+cardImage:    https://www.cathaypacific.com/content/dam/focal-point/cx/membership/cobrand-credit-card/Taishin%20Cathay%20Pacific%20Titanium%20MasterCard_2026.png
 cardImageAlt: 台新國泰航空鈦金卡
 cardLink:     https://pay.cathaypacific.com/zh_TW/partners/taishin-cathay-pacific-master-card-renew.html
 ----------------------------------------
