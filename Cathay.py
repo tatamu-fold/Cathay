@@ -1,7 +1,7 @@
 from collections import defaultdict
 import html
 from pathlib import Path
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import quote, urldefrag, urljoin, urlparse
 import requests
 
 URL = (
@@ -27,14 +27,22 @@ def to_absolute_url(base_url: str, raw_url: str | None) -> str:
     return urljoin(base_url, encoded)
 
 
-def get_group_display_name(card_link: str, items: list[dict]) -> str:
-    """Derive a clean bank/partner group heading from cardLink slug and issuer/country metadata."""
+def get_group_url(abs_url: str) -> str:
+    """Normalize a URL for grouping by stripping fragment anchors (e.g. #t0, #t1)."""
+    if not abs_url:
+        return ""
+    base, _ = urldefrag(abs_url)
+    return base
+
+
+def get_group_display_name(group_url: str, items: list[dict]) -> str:
+    """Derive a clean bank/partner group heading from the base URL slug and issuer/country metadata."""
     issuers = sorted({i["cardIssuer"] for i in items if i["cardIssuer"]})
     countries = sorted({i["country"] for i in items if i["country"]})
 
     slug_title = ""
-    if card_link:
-        path = urlparse(card_link).path.rstrip("/")
+    if group_url:
+        path = urlparse(group_url).path.rstrip("/")
         last_segment = path.split("/")[-1] if path else ""
         if last_segment.endswith(".html"):
             last_segment = last_segment[:-5]
@@ -60,25 +68,28 @@ def build_html(grouped_cards: dict[str, list[dict]], source_url: str) -> str:
     nav_pills = []
     group_sections = []
 
-    for group_idx, (card_link, items) in enumerate(grouped_cards.items(), start=1):
+    for group_idx, (group_url, items) in enumerate(grouped_cards.items(), start=1):
         group_id = f"group-{group_idx}"
-        group_title = get_group_display_name(card_link, items)
+        group_title = get_group_display_name(group_url, items)
         esc_group_title = html.escape(group_title)
-        esc_group_link = html.escape(card_link, quote=True)
+        esc_group_link = html.escape(group_url, quote=True)
 
         nav_pills.append(
             f'<a class="nav-pill" href="#{group_id}">'
-            f"{esc_group_title} <span class=\"pill-count\">{len(items)}</span>"
+            f'{esc_group_title} <span class="pill-count">{len(items)}</span>'
             f"</a>"
         )
 
         card_blocks = []
         for idx, card in enumerate(items, start=1):
             img_url = html.escape(card["cardImage"], quote=True)
+            card_link = html.escape(card["cardLink"], quote=True)
             title = card["cardTitle"] or card["cardImageAlt"] or f"Card #{idx}"
             alt_text = html.escape(card["cardImageAlt"] or title, quote=True)
             esc_title = html.escape(title)
             esc_alt = html.escape(card["cardImageAlt"] or "—")
+
+            _, fragment = urldefrag(card["cardLink"])
 
             meta_tags = [
                 t
@@ -93,6 +104,8 @@ def build_html(grouped_cards: dict[str, list[dict]], source_url: str) -> str:
             tags_html = "".join(
                 f'<span class="tag">{html.escape(t)}</span>' for t in meta_tags
             )
+            if fragment:
+                tags_html += f'<span class="tag tag-anchor">#{html.escape(fragment)}</span>'
             if card["defaultRecommend"]:
                 tags_html += '<span class="tag tag-rec">Recommended</span>'
 
@@ -125,6 +138,15 @@ def build_html(grouped_cards: dict[str, list[dict]], source_url: str) -> str:
                 else '<div class="img-fallback">No image URL</div>'
             )
 
+            card_link_row = (
+                f'<div class="meta-row">'
+                f'<span class="label">Direct Card Link</span>'
+                f'<a class="url" href="{card_link}" target="_blank" rel="noopener noreferrer">{card_link}</a>'
+                f"</div>"
+                if card["cardLink"] and card["cardLink"] != group_url
+                else ""
+            )
+
             card_blocks.append(f"""
             <article class="card">
               <div class="card-media">
@@ -139,6 +161,7 @@ def build_html(grouped_cards: dict[str, list[dict]], source_url: str) -> str:
                     <span class="label">Alt Text</span>
                     <span class="value">{esc_alt}</span>
                   </div>
+                  {card_link_row}
                   <div class="meta-row">
                     <span class="label">Image URL</span>
                     <a class="url" href="{img_url}" target="_blank" rel="noopener noreferrer">{img_url or "—"}</a>
@@ -151,13 +174,13 @@ def build_html(grouped_cards: dict[str, list[dict]], source_url: str) -> str:
         group_link_html = (
             f'<a class="group-btn" href="{esc_group_link}" target="_blank" rel="noopener noreferrer">'
             f"Open Bank / Partner Page ↗</a>"
-            if card_link
+            if group_url
             else '<span class="group-btn disabled">No Card Link</span>'
         )
 
         group_subtitle_html = (
             f'<a class="group-url" href="{esc_group_link}" target="_blank" rel="noopener noreferrer">{esc_group_link}</a>'
-            if card_link
+            if group_url
             else '<span class="group-url muted">No URL specified</span>'
         )
 
@@ -413,6 +436,10 @@ def build_html(grouped_cards: dict[str, list[dict]], source_url: str) -> str:
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
     }}
+    .tag-anchor {{
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }}
     .tag-rec {{
       background: var(--gold-soft);
       color: var(--gold);
@@ -525,10 +552,11 @@ def main() -> None:
             continue
 
         abs_link = to_absolute_url(URL, item.get("cardLink"))
+        group_key = get_group_url(abs_link)
         card_title = str(item.get("cardTitle") or "").strip()
         card_alt = str(item.get("cardImageAlt") or "").strip()
 
-        grouped_cards[abs_link].append({
+        grouped_cards[group_key].append({
             "cardTitle": card_title or card_alt,
             "cardImage": to_absolute_url(URL, item.get("cardImage")),
             "cardImageAlt": card_alt,
