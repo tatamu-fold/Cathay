@@ -1,13 +1,14 @@
+from collections import defaultdict
 import html
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlparse
 import requests
 
 URL = (
     "https://www.cathaypacific.com/cx/zh_HK/membership/my-account/"
     "benefits-and-rewards/co-branded-card-benefits.model.json"
 )
-OUTPUT_HTML = Path("cathay_credit_card_benefits.html")
+OUTPUT_HTML = Path("index.html")
 
 headers = {
     "User-Agent": "Mozilla/5.0",
@@ -26,81 +27,191 @@ def to_absolute_url(base_url: str, raw_url: str | None) -> str:
     return urljoin(base_url, encoded)
 
 
-def build_html(cards: list[dict[str, str]], source_url: str) -> str:
-    card_blocks = []
-    for idx, card in enumerate(cards, start=1):
-        img_url = html.escape(card["cardImage"], quote=True)
-        alt_text = html.escape(card["cardImageAlt"] or f"Card {idx}", quote=True)
-        display_alt = html.escape(card["cardImageAlt"] or "No alt text provided")
-        link_url = html.escape(card["cardLink"], quote=True)
+def get_group_display_name(card_link: str, items: list[dict]) -> str:
+    """Derive a clean bank/partner group heading from cardLink slug and issuer/country metadata."""
+    issuers = sorted({i["cardIssuer"] for i in items if i["cardIssuer"]})
+    countries = sorted({i["country"] for i in items if i["country"]})
 
-        image_html = (
-            f'<img src="{img_url}" alt="{alt_text}" loading="lazy" '
-            f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">'
-            f'<div class="img-fallback" style="display:none;">Image unavailable</div>'
-            if img_url
-            else '<div class="img-fallback">No image URL</div>'
+    slug_title = ""
+    if card_link:
+        path = urlparse(card_link).path.rstrip("/")
+        last_segment = path.split("/")[-1] if path else ""
+        if last_segment.endswith(".html"):
+            last_segment = last_segment[:-5]
+        if last_segment:
+            slug_title = last_segment.replace("-", " ").title()
+
+    prefix_parts = []
+    if countries:
+        prefix_parts.append("/".join(countries))
+    if issuers:
+        prefix_parts.append("/".join(issuers))
+    prefix = " · ".join(prefix_parts)
+
+    if prefix and slug_title:
+        return f"[{prefix}] {slug_title}"
+    return slug_title or prefix or "Other / Unlinked Cards"
+
+
+def build_html(grouped_cards: dict[str, list[dict]], source_url: str) -> str:
+    total_cards = sum(len(items) for items in grouped_cards.values())
+    total_groups = len(grouped_cards)
+
+    nav_pills = []
+    group_sections = []
+
+    for group_idx, (card_link, items) in enumerate(grouped_cards.items(), start=1):
+        group_id = f"group-{group_idx}"
+        group_title = get_group_display_name(card_link, items)
+        esc_group_title = html.escape(group_title)
+        esc_group_link = html.escape(card_link, quote=True)
+
+        nav_pills.append(
+            f'<a class="nav-pill" href="#{group_id}">'
+            f"{esc_group_title} <span class=\"pill-count\">{len(items)}</span>"
+            f"</a>"
         )
 
-        link_html = (
-            f'<a class="btn" href="{link_url}" target="_blank" rel="noopener noreferrer">Open Card Link ↗</a>'
-            if link_url
-            else '<span class="btn disabled">No Link Available</span>'
+        card_blocks = []
+        for idx, card in enumerate(items, start=1):
+            img_url = html.escape(card["cardImage"], quote=True)
+            title = card["cardTitle"] or card["cardImageAlt"] or f"Card #{idx}"
+            alt_text = html.escape(card["cardImageAlt"] or title, quote=True)
+            esc_title = html.escape(title)
+            esc_alt = html.escape(card["cardImageAlt"] or "—")
+
+            meta_tags = [
+                t
+                for t in (
+                    card["country"],
+                    card["cardIssuer"],
+                    card["cardAssociation"],
+                    card["cardType"],
+                )
+                if t
+            ]
+            tags_html = "".join(
+                f'<span class="tag">{html.escape(t)}</span>' for t in meta_tags
+            )
+            if card["defaultRecommend"]:
+                tags_html += '<span class="tag tag-rec">Recommended</span>'
+
+            earn_rows = []
+            if card["baseLabel"] or card["baseDescription"]:
+                earn_rows.append(
+                    f'<div class="earn-box">'
+                    f'<div class="earn-rate">{html.escape(card["baseLabel"])}</div>'
+                    f'<div class="earn-desc">{html.escape(card["baseDescription"])}</div>'
+                    f"</div>"
+                )
+            if card["acceleratedLabel"] or card["acceleratedDescription"]:
+                earn_rows.append(
+                    f'<div class="earn-box">'
+                    f'<div class="earn-rate">{html.escape(card["acceleratedLabel"])}</div>'
+                    f'<div class="earn-desc">{html.escape(card["acceleratedDescription"])}</div>'
+                    f"</div>"
+                )
+            earn_html = (
+                f'<div class="earn-grid">{"".join(earn_rows)}</div>'
+                if earn_rows
+                else ""
+            )
+
+            image_html = (
+                f'<img src="{img_url}" alt="{alt_text}" loading="lazy" '
+                f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">'
+                f'<div class="img-fallback" style="display:none;">Image unavailable</div>'
+                if img_url
+                else '<div class="img-fallback">No image URL</div>'
+            )
+
+            card_blocks.append(f"""
+            <article class="card">
+              <div class="card-media">
+                {image_html}
+              </div>
+              <div class="card-body">
+                <div class="tags">{tags_html}</div>
+                <h3 class="card-title">{esc_title}</h3>
+                {earn_html}
+                <div class="meta">
+                  <div class="meta-row">
+                    <span class="label">Alt Text</span>
+                    <span class="value">{esc_alt}</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="label">Image URL</span>
+                    <a class="url" href="{img_url}" target="_blank" rel="noopener noreferrer">{img_url or "—"}</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            """)
+
+        group_link_html = (
+            f'<a class="group-btn" href="{esc_group_link}" target="_blank" rel="noopener noreferrer">'
+            f"Open Bank / Partner Page ↗</a>"
+            if card_link
+            else '<span class="group-btn disabled">No Card Link</span>'
         )
 
-        card_blocks.append(f"""
-        <article class="card">
-          <div class="card-media">
-            {image_html}
-          </div>
-          <div class="card-body">
-            <span class="badge">Card #{idx}</span>
-            <h2 class="card-title">{display_alt}</h2>
-            <div class="meta">
-              <div class="meta-row">
-                <span class="label">Image URL</span>
-                <a class="url" href="{img_url}" target="_blank" rel="noopener noreferrer">{img_url or "—"}</a>
+        group_subtitle_html = (
+            f'<a class="group-url" href="{esc_group_link}" target="_blank" rel="noopener noreferrer">{esc_group_link}</a>'
+            if card_link
+            else '<span class="group-url muted">No URL specified</span>'
+        )
+
+        group_sections.append(f"""
+        <section class="group-section" id="{group_id}">
+          <div class="group-header">
+            <div class="group-info">
+              <div class="group-title-row">
+                <h2>{esc_group_title}</h2>
+                <span class="count-badge">{len(items)} card{"s" if len(items) != 1 else ""}</span>
               </div>
-              <div class="meta-row">
-                <span class="label">Card Link</span>
-                <a class="url" href="{link_url}" target="_blank" rel="noopener noreferrer">{link_url or "—"}</a>
-              </div>
+              {group_subtitle_html}
             </div>
-            <div class="card-footer">
-              {link_html}
+            <div class="group-actions">
+              {group_link_html}
             </div>
           </div>
-        </article>
+          <div class="grid">
+            {''.join(card_blocks)}
+          </div>
+        </section>
         """)
 
     empty_state = (
         '<div class="empty">No credit card benefit items found in the response.</div>'
-        if not card_blocks
+        if not group_sections
         else ""
     )
 
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cathay Pacific Co-Branded Card Benefits</title>
+  <title>Cathay Pacific Co-Branded Credit Cards (Grouped by Bank Page)</title>
   <style>
     :root {{
-      --bg: #f4f6f8;
+      --bg: #f3f6f6;
       --surface: #ffffff;
       --primary: #006564;
-      --primary-dark: #004c4b;
-      --accent: #8c6d46;
-      --text: #1c252c;
-      --muted: #5c6b73;
-      --border: #dfe5e8;
-      --shadow: 0 8px 24px rgba(0, 40, 40, 0.08);
+      --primary-dark: #004948;
+      --primary-soft: #e6f1f1;
+      --gold: #8c6d46;
+      --gold-soft: #f7f2eb;
+      --text: #1a242b;
+      --muted: #5a6972;
+      --border: #dce3e6;
+      --shadow: 0 6px 20px rgba(0, 40, 40, 0.06);
     }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -108,64 +219,168 @@ def build_html(cards: list[dict[str, str]], source_url: str) -> str:
     header {{
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 2.5rem 1.5rem;
+      padding: 2.25rem 1.5rem;
     }}
     .container {{
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
     }}
     header h1 {{
-      margin: 0 0 0.4rem;
-      font-size: 1.75rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.7rem;
       font-weight: 600;
     }}
     header p {{
       margin: 0;
-      opacity: 0.88;
-      font-size: 0.95rem;
+      opacity: 0.85;
+      font-size: 0.88rem;
       word-break: break-all;
     }}
-    main {{
-      padding: 2rem 1.5rem 3rem;
+    .stats-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
     }}
-    .summary {{
-      margin-bottom: 1.5rem;
-      font-size: 0.95rem;
-      color: var(--muted);
+    .stat-chip {{
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }}
+    main {{
+      padding: 1.75rem 1.5rem 3.5rem;
+    }}
+    .quick-nav {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }}
+    .nav-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }}
+    .nav-pill:hover {{
+      background: var(--primary);
+      color: #fff;
+    }}
+    .pill-count {{
+      background: rgba(0, 0, 0, 0.1);
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }}
+    .group-section {{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }}
+    .group-header {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--primary-soft);
+    }}
+    .group-title-row {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.3rem;
+    }}
+    .group-header h2 {{
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }}
+    .count-badge {{
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }}
+    .group-url {{
+      font-size: 0.84rem;
+      color: var(--primary);
+      text-decoration: none;
+      word-break: break-all;
+    }}
+    .group-url:hover {{ text-decoration: underline; }}
+    .group-url.muted {{ color: var(--muted); }}
+    .group-btn {{
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }}
+    .group-btn:hover {{ background: var(--primary-dark); }}
+    .group-btn.disabled {{
+      background: #cbd4d8;
+      color: #5a6972;
+      pointer-events: none;
     }}
     .grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
     }}
     .card {{
-      background: var(--surface);
+      background: #fafcfc;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }}
     .card:hover {{
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 40, 40, 0.12);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 40, 40, 0.09);
     }}
     .card-media {{
-      background: linear-gradient(180deg, #eef3f3 0%, #e4ecec 100%);
-      height: 190px;
+      background: linear-gradient(180deg, #edf3f3 0%, #e2ebeb 100%);
+      height: 170px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
+      padding: 1rem;
       border-bottom: 1px solid var(--border);
     }}
     .card-media img {{
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 6px;
     }}
     .img-fallback {{
       width: 100%;
@@ -174,37 +389,70 @@ def build_html(cards: list[dict[str, str]], source_url: str) -> str:
       align-items: center;
       justify-content: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       border: 1px dashed #bcc7cc;
-      border-radius: 8px;
+      border-radius: 6px;
     }}
     .card-body {{
-      padding: 1.25rem;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
       flex: 1;
     }}
-    .badge {{
-      align-self: flex-start;
-      background: rgba(0, 101, 100, 0.1);
-      color: var(--primary);
-      font-size: 0.75rem;
+    .tags {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }}
+    .tag {{
+      background: #e8eef0;
+      color: #3d4d56;
+      font-size: 0.7rem;
       font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.6rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }}
+    .tag-rec {{
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(140, 109, 70, 0.3);
     }}
     .card-title {{
-      margin: 0 0 1rem;
-      font-size: 1.1rem;
+      margin: 0 0 0.8rem;
+      font-size: 1.05rem;
       font-weight: 600;
+      color: var(--text);
+    }}
+    .earn-grid {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }}
+    .earn-box {{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.6rem;
+    }}
+    .earn-rate {{
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }}
+    .earn-desc {{
+      font-size: 0.74rem;
+      color: var(--muted);
     }}
     .meta {{
+      margin-top: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.82rem;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
     }}
     .meta-row {{
       display: flex;
@@ -214,41 +462,18 @@ def build_html(cards: list[dict[str, str]], source_url: str) -> str:
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       letter-spacing: 0.04em;
+    }}
+    .value {{
+      color: var(--text);
     }}
     .url {{
       color: var(--primary);
       text-decoration: none;
       word-break: break-all;
     }}
-    .url:hover {{
-      text-decoration: underline;
-    }}
-    .card-footer {{
-      margin-top: auto;
-    }}
-    .btn {{
-      display: inline-block;
-      width: 100%;
-      text-align: center;
-      padding: 0.65rem 1rem;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 500;
-      font-size: 0.9rem;
-      transition: background 0.15s ease;
-    }}
-    .btn:hover {{
-      background: var(--primary-dark);
-    }}
-    .btn.disabled {{
-      background: #cbd4d8;
-      color: #5c6b73;
-      pointer-events: none;
-    }}
+    .url:hover {{ text-decoration: underline; }}
     .empty {{
       background: var(--surface);
       border: 1px solid var(--border);
@@ -262,16 +487,18 @@ def build_html(cards: list[dict[str, str]], source_url: str) -> str:
 <body>
   <header>
     <div class="container">
-      <h1>Co-Branded Credit Card Benefits</h1>
+      <h1>Cathay Pacific Co-Branded Credit Cards</h1>
       <p>Source: {html.escape(source_url)}</p>
+      <div class="stats-bar">
+        <span class="stat-chip">Bank / Partner Pages: <strong>{total_groups}</strong></span>
+        <span class="stat-chip">Total Cards: <strong>{total_cards}</strong></span>
+      </div>
     </div>
   </header>
   <main class="container">
-    <div class="summary">Total cards found: <strong>{len(cards)}</strong></div>
+    {f'<nav class="quick-nav">{"".join(nav_pills)}</nav>' if nav_pills else ''}
     {empty_state}
-    <section class="grid">
-      {''.join(card_blocks)}
-    </section>
+    {''.join(group_sections)}
   </main>
 </body>
 </html>
@@ -291,20 +518,38 @@ def main() -> None:
     if not isinstance(benefits, list):
         benefits = []
 
-    cards: list[dict[str, str]] = []
+    grouped_cards: dict[str, list[dict]] = defaultdict(list)
+
     for item in benefits:
         if not isinstance(item, dict):
             continue
 
-        cards.append({
+        abs_link = to_absolute_url(URL, item.get("cardLink"))
+        card_title = str(item.get("cardTitle") or "").strip()
+        card_alt = str(item.get("cardImageAlt") or "").strip()
+
+        grouped_cards[abs_link].append({
+            "cardTitle": card_title or card_alt,
             "cardImage": to_absolute_url(URL, item.get("cardImage")),
-            "cardImageAlt": str(item.get("cardImageAlt") or ""),
-            "cardLink": to_absolute_url(URL, item.get("cardLink")),
+            "cardImageAlt": card_alt,
+            "cardLink": abs_link,
+            "cardIssuer": str(item.get("cardIssuer") or "").strip(),
+            "cardAssociation": str(item.get("cardAssociation") or "").strip(),
+            "cardType": str(item.get("cardType") or "").strip(),
+            "country": str(item.get("country") or "").strip(),
+            "baseLabel": str(item.get("baseLabel") or "").strip(),
+            "baseDescription": str(item.get("baseDescription") or "").strip(),
+            "acceleratedLabel": str(item.get("acceleratedLabel") or "").strip(),
+            "acceleratedDescription": str(item.get("acceleratedDescription") or "").strip(),
+            "defaultRecommend": bool(item.get("defaultRecommend", False)),
         })
 
-    html_content = build_html(cards, URL)
+    html_content = build_html(dict(grouped_cards), URL)
     OUTPUT_HTML.write_text(html_content, encoding="utf-8")
-    print(f"Generated {OUTPUT_HTML.resolve()} ({len(cards)} cards)")
+    print(
+        f"Generated {OUTPUT_HTML.resolve()} "
+        f"({sum(len(v) for v in grouped_cards.values())} cards across {len(grouped_cards)} bank pages)"
+    )
 
 
 if __name__ == "__main__":
